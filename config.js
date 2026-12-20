@@ -14,7 +14,7 @@
       - 2026-12-20 첫 배포부터 라이브 활성 (대표님 요청).
 
    3) 쿠팡 파트너스 배너 슬롯 — coupangBanner
-      - enabled: false가 기본값(비활성)입니다.
+      - 2026-12-20 쿠팡 파트너스 단축 링크 연결로 라이브 활성 (대표님·1팀 전달).
       - enabled: true + url 입력 시 페이지 하단에 배너가 표시되고,
         disclosure(공식 대가성 문구)가 함께 노출됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
@@ -46,15 +46,15 @@ window.TAX_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 배너 슬롯 (기본 비활성 · 활성화 시 공식 대가성 문구 포함) */
+  /* 쿠팡 파트너스 배너 슬롯 (2026-12-20 라이브 활성 · 공식 대가성 문구 포함) */
   coupangBanner: {
-    enabled: false,
+    enabled: true,
     badge: '쿠팡 파트너스',
-    title: '연말정산 준비물 · 절세 가계부 바로 보기',
-    description: '연말정산 서류 정리부터 소득공제 체크까지 — 직장인 절세 준비 아이템 모음',
+    title: '2027년 새해 절세·지출 관리, 1년 가계부부터 시작하기',
+    description: '인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 연말정산 카드·현금 지출 한눈에 정리',
     imageUrl: '',
     ctaLabel: '쿠팡에서 보기',
-    url: 'https://link.coupang.com/',
+    url: 'https://link.coupang.com/a/jCZvX2IVjM',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   }
 };
