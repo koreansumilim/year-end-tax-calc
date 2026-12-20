@@ -210,6 +210,7 @@
 
         <div class="calc-grid">
           <!-- ------------------------------ LEFT : INPUT PANEL ------------------------------ -->
+          <div class="calc-input-col">
           <form id="calc-form" class="form-card" novalidate aria-label="연말정산 모의계산 입력">
             <!-- STEP 1: 소득·가족 -->
             <fieldset class="form-step">
@@ -415,6 +416,10 @@
             </div>
           </form>
 
+          <!-- 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 사이트 톤의 팁 카드) -->
+          <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
+          </div>
+
           <!-- ------------------------------ RIGHT : RESULT DASHBOARD CARD ------------------------------ -->
           <div id="result" class="result-column" aria-live="polite" aria-atomic="false">
             <article class="result-card" id="result-card" data-direction="even">
@@ -543,9 +548,6 @@
                 </ul>
               </div>
             </article>
-
-            <!-- 쿠팡 파트너스 중간 추천 카드 (결과 카드 바로 아래) -->
-            <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
           </div>
         </div>
       </div>

@@ -15,7 +15,8 @@
 
    3) 쿠팡 파트너스 배너 슬롯 — coupangMidBanner(중간) · coupangBanner(하단)
       - 2026-12-20 쿠팡 파트너스 단축 링크 연결로 라이브 활성 (대표님·1팀 전달).
-      - coupangMidBanner — 결과 카드 바로 아래에 노출되는 은은한 추천 카드.
+      - coupangMidBanner — 입력 폼 바로 아래에 첫 로드부터 항상 노출되는 팁 카드
+        (사이트 팔레트에 맞춘 네이티브 카드 · 카드 전체가 링크 · 아래에 조용한 쿠팡 파트너스 고지 문구).
       - coupangBanner — 페이지 하단에 노출되는 배너.
       - enabled: true + url 입력 시 노출되고, disclosure(공식 대가성 문구)가 함께 표시됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
@@ -47,14 +48,13 @@ window.TAX_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 중간 추천 카드 (결과 카드 바로 아래 · 2026-12-20 라이브 활성) */
+  /* 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 네이티브 팁 카드) */
   coupangMidBanner: {
     enabled: true,
-    badge: '쿠팡 파트너스',
-    title: '2027년 새해 절세·지출 관리, 1년 가계부부터 시작하기',
-    description: '인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 연말정산 카드·현금 지출 한눈에 정리',
-    imageUrl: '',
-    ctaLabel: '쿠팡에서 보기',
+    kicker: '💡 연말정산 준비하며 같이 보기',
+    title: '2027년 가계부, 한 권으로 지출 정리부터 시작해 보세요',
+    description: '인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 카드 사용액·의료비처럼 연말정산에 쓰는 항목을 한눈에 모아 보기 좋아요.',
+    ctaLabel: '가계부 살펴보기',
     url: 'https://link.coupang.com/a/jCZvX2IVjM',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },

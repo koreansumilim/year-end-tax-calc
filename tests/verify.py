@@ -43,10 +43,12 @@ OFFICIAL_COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 �
 COUPANG_URL = "https://link.coupang.com/a/jCZx1RdDwa"
 COUPANG_TITLE = "2026년 귀속 연말정산, 실무 기준으로 꼼꼼히 확인하기"
 COUPANG_DESC = "2026년 귀속 핵심 연말정산실무 (삼일인포마인) — 개정 세법과 실무 사례를 담은 연말정산 참고서"
-# 중간 쿠팡 추천 카드 (기존 인디고 2027 가계부 · 결과 카드 바로 아래)
+# 중간 쿠팡 추천 카드 (인디고 2027 가계부 · 입력 폼 바로 아래 네이티브 팁 카드)
 MID_COUPANG_URL = "https://link.coupang.com/a/jCZvX2IVjM"
-MID_COUPANG_TITLE = "2027년 새해 절세·지출 관리, 1년 가계부부터 시작하기"
-MID_COUPANG_DESC = "인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 연말정산 카드·현금 지출 한눈에 정리"
+MID_COUPANG_KICKER = "💡 연말정산 준비하며 같이 보기"
+MID_COUPANG_TITLE = "2027년 가계부, 한 권으로 지출 정리부터 시작해 보세요"
+MID_COUPANG_DESC = "인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 카드 사용액·의료비처럼 연말정산에 쓰는 항목을 한눈에 모아 보기 좋아요."
+MID_COUPANG_CTA = "가계부 살펴보기"
 REQUIRED_DISCLAIMER = "본 계산기는 참고용 모의계산이며 실제 환급액은 국세청 홈택스(연말정산 간소화) 및 개인별 공제 요건에 따라 달라질 수 있습니다."
 
 # Chromium이 요구하는 시스템 라이브러리(작업 환경에 번들된 경로). 없으면 무시.
@@ -686,13 +688,15 @@ def main():
         cm_m = re.search(r"coupangMidBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
         cm_block = cm_m.group(1) if cm_m else ""
         check("config.coupang_mid_active",
-              "config.js coupangMidBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·공식 대가성 문구",
+              "config.js coupangMidBanner 라이브 활성(enabled:true) + 지정 kicker·제목·설명·단축 링크·공식 대가성 문구",
               bool(cm_block) and "enabled: true" in cm_block
+              and ("kicker: '" + MID_COUPANG_KICKER + "'") in cm_block
               and ("title: '" + MID_COUPANG_TITLE + "'") in cm_block
               and ("description: '" + MID_COUPANG_DESC + "'") in cm_block
               and ("disclosure: '" + OFFICIAL_COUPANG_DISCLOSURE + "'") in cm_block
               and ("url: '" + MID_COUPANG_URL + "'") in cm_block
-              and "ctaLabel: '쿠팡에서 보기'" in cm_block,
+              and ("ctaLabel: '" + MID_COUPANG_CTA + "'") in cm_block
+              and "badge:" not in cm_block,
               "coupangMidBanner → " + MID_COUPANG_URL)
         cp_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
         cp_block = cp_m.group(1) if cp_m else ""
@@ -797,16 +801,21 @@ def main():
                         cpRect: document.querySelector('.promo-coupang') ? (() => { const r = document.querySelector('.promo-coupang').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
                         cmHidden: document.getElementById('coupang-mid-slot').hidden,
                         cmState: document.getElementById('coupang-mid-slot').getAttribute('data-slot-state'),
-                        cmBadge: document.querySelector('.promo-coupang-mid .promo-badge') ? document.querySelector('.promo-coupang-mid .promo-badge').textContent : '',
-                        cmTitle: document.querySelector('.promo-coupang-mid .promo-title') ? document.querySelector('.promo-coupang-mid .promo-title').textContent : '',
-                        cmDesc: document.querySelector('.promo-coupang-mid .promo-desc') ? document.querySelector('.promo-coupang-mid .promo-desc').textContent : '',
+                        cmTag: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').tagName : '',
+                        cmKicker: document.querySelector('.tip-pick .tip-pick-kicker') ? document.querySelector('.tip-pick .tip-pick-kicker').textContent : '',
+                        cmTitle: document.querySelector('.tip-pick .tip-pick-title') ? document.querySelector('.tip-pick .tip-pick-title').textContent : '',
+                        cmDesc: document.querySelector('.tip-pick .tip-pick-desc') ? document.querySelector('.tip-pick .tip-pick-desc').textContent : '',
                         cmDisclosure: document.getElementById('coupang-mid-disclosure') ? document.getElementById('coupang-mid-disclosure').textContent : '',
-                        cmHref: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').getAttribute('href') : '',
-                        cmTarget: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').getAttribute('target') : '',
-                        cmRel: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').getAttribute('rel') : '',
+                        cmHref: document.getElementById('coupang-mid-card') ? document.getElementById('coupang-mid-card').getAttribute('href') : '',
+                        cmTarget: document.getElementById('coupang-mid-card') ? document.getElementById('coupang-mid-card').getAttribute('target') : '',
+                        cmRel: document.getElementById('coupang-mid-card') ? document.getElementById('coupang-mid-card').getAttribute('rel') : '',
                         cmCta: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').textContent.trim() : '',
+                        cmPartner: document.getElementById('coupang-mid-card') ? document.getElementById('coupang-mid-card').textContent.includes('쿠팡 파트너스') : false,
+                        cmBadgeCount: document.querySelectorAll('#coupang-mid-card .promo-badge').length,
+                        cmFootFont: document.querySelector('.tip-pick-foot') ? getComputedStyle(document.querySelector('.tip-pick-foot')).fontSize : '',
+                        formCardRect: (() => { const r = document.querySelector('.form-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
                         resultCardRect: (() => { const r = document.getElementById('result-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
-                        cmRect: document.querySelector('.promo-coupang-mid') ? (() => { const r = document.querySelector('.promo-coupang-mid').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null
+                        cmRect: document.querySelector('.tip-pick') ? (() => { const r = document.querySelector('.tip-pick').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null
                     };
                 }"""
             )
@@ -869,22 +878,25 @@ def main():
                   and seo["cpDisclosure"] == OFFICIAL_COUPANG_DISCLOSURE,
                   f"{seo['cpTitle']} · {seo['cpHref']} · {seo['cpRel']}")
             check("slots.default_coupang_mid_active",
-                  "기본 상태에서 coupangMidBanner 활성(결과 카드 바로 아래): 지정 배지·제목·설명·CTA·단축링크(_blank/noopener sponsored)·공식 대가성 문구",
+                  "기본 상태에서 coupangMidBanner 활성(입력 폼 바로 아래 · 첫 로드부터 노출): 지정 문구·카드 전체 링크(_blank/noopener sponsored)·공식 대가성 문구·11px 고지",
                   seo["cmHidden"] is False and seo["cmState"] == "active"
-                  and seo["cmBadge"] == "쿠팡 파트너스"
+                  and seo["cmTag"] == "A"
+                  and seo["cmKicker"] == MID_COUPANG_KICKER
                   and seo["cmTitle"] == MID_COUPANG_TITLE and seo["cmDesc"] == MID_COUPANG_DESC
-                  and seo["cmCta"] == "쿠팡에서 보기"
+                  and seo["cmCta"] == MID_COUPANG_CTA + " →"
                   and seo["cmHref"] == MID_COUPANG_URL and seo["cmTarget"] == "_blank"
                   and "noopener" in seo["cmRel"] and "sponsored" in seo["cmRel"]
+                  and seo["cmPartner"] is True and seo["cmBadgeCount"] == 0
+                  and seo["cmFootFont"] == "11px"
                   and seo["cmDisclosure"] == OFFICIAL_COUPANG_DISCLOSURE,
                   f"{seo['cmTitle']} · {seo['cmHref']} · {seo['cmRel']}")
             check("slots.default_coupang_mid_position",
-                  "중간 쿠팡 카드는 결과 카드 바로 아래(result-card bottom ≤ mid top ≤ +40px)",
-                  seo["resultCardRect"] and seo["cmRect"]
-                  and seo["cmRect"]["top"] >= seo["resultCardRect"]["bottom"] - 1
-                  and seo["cmRect"]["top"] - seo["resultCardRect"]["bottom"] <= 40
-                  and seo["cmRect"]["w"] == seo["resultCardRect"]["w"],
-                  f"result bottom={seo['resultCardRect']['bottom'] if seo['resultCardRect'] else None} / mid={seo['cmRect']}")
+                  "중간 쿠팡 팁 카드는 입력 폼 바로 아래(form-card bottom ≤ mid top ≤ +40px) · 같은 폭",
+                  seo["formCardRect"] and seo["cmRect"]
+                  and seo["cmRect"]["top"] >= seo["formCardRect"]["bottom"] - 1
+                  and seo["cmRect"]["top"] - seo["formCardRect"]["bottom"] <= 40
+                  and seo["cmRect"]["w"] == seo["formCardRect"]["w"],
+                  f"form bottom={seo['formCardRect']['bottom'] if seo['formCardRect'] else None} / mid={seo['cmRect']}")
             check("slots.default_stack",
                   "기본 상태 두 배너 위아래 스택(겹침 없음): AI 진단기 위 · 쿠팡 배너 아래, 같은 폭",
                   seo["aiRect"] and seo["cpRect"]
@@ -1445,10 +1457,10 @@ def main():
                   mob_banner)
             mob_mid = pm.evaluate(
                 """() => {
-                    const a = document.querySelector('.promo-coupang-mid');
+                    const a = document.querySelector('.tip-pick');
                     if (!a) return null;
                     const r = a.getBoundingClientRect();
-                    return {w: Math.round(r.width), h: Math.round(r.height), href: document.getElementById('coupang-mid-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth};
+                    return {w: Math.round(r.width), h: Math.round(r.height), href: document.getElementById('coupang-mid-card').getAttribute('href'), overflow: document.documentElement.scrollWidth};
                 }"""
             )
             check("slots.mobile_coupang_mid", "모바일 390px: 중간 쿠팡 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
