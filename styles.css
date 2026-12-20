@@ -634,8 +634,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 /* ============================== RESULT CARD ============================== */
 .result-column { min-width: 0; }
 .result-card {
-  position: sticky;
-  top: 78px;
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1104,6 +1103,35 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .promo-image { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; border: 1px solid var(--border); }
 .promo-coupang { border-color: var(--lemon-line); background: linear-gradient(120deg, #FFFFFF 0%, var(--lemon) 80%, var(--coral) 130%); }
 .promo-badge-coupang { background: var(--lemon); border-color: var(--lemon-line); color: var(--lemon-ink); }
+
+/* ---------- 중간 쿠팡 추천 카드 (결과 카드 바로 아래 · 은은한 레몬빛) ---------- */
+.coupang-mid-slot { margin-top: 14px; }
+.coupang-mid-slot[hidden] { display: none; }
+.promo-mid {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--lemon-line);
+  background: linear-gradient(120deg, #FFFEF8 0%, #FEF9E8 68%, #FDF4DC 100%);
+  box-shadow: none;
+}
+.promo-mid .promo-badge { padding: 2px 9px; font-size: 11px; }
+.promo-mid .promo-title { margin-top: 6px; font-size: 15.5px; line-height: 1.42; }
+.promo-mid .promo-desc { margin-top: 3px; font-size: 12.5px; line-height: 1.55; }
+.promo-mid .promo-disclosure { margin-top: 6px; font-size: 11px; line-height: 1.45; }
+.promo-mid .promo-action { display: flex; }
+.promo-mid .promo-action .btn {
+  padding: 9px 14px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--lemon-ink);
+  border: 1px solid var(--lemon-line);
+  box-shadow: none;
+}
+.promo-mid .promo-action .btn:hover { background: var(--lemon); }
 
 /* ============================== FOOTER ============================== */
 .site-footer { border-top: 1px solid var(--border); background: var(--ivory-deep); padding: 26px 0 30px; }

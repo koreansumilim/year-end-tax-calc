@@ -39,9 +39,14 @@ REPORT_PATH = os.path.join(HERE, "report.json")
 TODAY = "2026-12-20"
 DEPLOY_URL = "https://koreansumilim.github.io/year-end-tax-calc/"
 OFFICIAL_COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
-COUPANG_URL = "https://link.coupang.com/a/jCZvX2IVjM"
-COUPANG_TITLE = "2027년 새해 절세·지출 관리, 1년 가계부부터 시작하기"
-COUPANG_DESC = "인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 연말정산 카드·현금 지출 한눈에 정리"
+# 하단 쿠팡 배너 (2026년 귀속 핵심 연말정산실무)
+COUPANG_URL = "https://link.coupang.com/a/jCZx1RdDwa"
+COUPANG_TITLE = "2026년 귀속 연말정산, 실무 기준으로 꼼꼼히 확인하기"
+COUPANG_DESC = "2026년 귀속 핵심 연말정산실무 (삼일인포마인) — 개정 세법과 실무 사례를 담은 연말정산 참고서"
+# 중간 쿠팡 추천 카드 (기존 인디고 2027 가계부 · 결과 카드 바로 아래)
+MID_COUPANG_URL = "https://link.coupang.com/a/jCZvX2IVjM"
+MID_COUPANG_TITLE = "2027년 새해 절세·지출 관리, 1년 가계부부터 시작하기"
+MID_COUPANG_DESC = "인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 연말정산 카드·현금 지출 한눈에 정리"
 REQUIRED_DISCLAIMER = "본 계산기는 참고용 모의계산이며 실제 환급액은 국세청 홈택스(연말정산 간소화) 및 개인별 공제 요건에 따라 달라질 수 있습니다."
 
 # Chromium이 요구하는 시스템 라이브러리(작업 환경에 번들된 경로). 없으면 무시.
@@ -678,6 +683,17 @@ def main():
               and "url: 'https://koreansumilim.github.io/ai-income-finder/'" in ai_block
               and "rel: 'noopener'" in ai_block and "sponsored" not in ai_block,
               "aiFinderBanner → ai-income-finder")
+        cm_m = re.search(r"coupangMidBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
+        cm_block = cm_m.group(1) if cm_m else ""
+        check("config.coupang_mid_active",
+              "config.js coupangMidBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·공식 대가성 문구",
+              bool(cm_block) and "enabled: true" in cm_block
+              and ("title: '" + MID_COUPANG_TITLE + "'") in cm_block
+              and ("description: '" + MID_COUPANG_DESC + "'") in cm_block
+              and ("disclosure: '" + OFFICIAL_COUPANG_DISCLOSURE + "'") in cm_block
+              and ("url: '" + MID_COUPANG_URL + "'") in cm_block
+              and "ctaLabel: '쿠팡에서 보기'" in cm_block,
+              "coupangMidBanner → " + MID_COUPANG_URL)
         cp_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n\s*\}", config_js)
         cp_block = cp_m.group(1) if cp_m else ""
         check("config.coupang_active",
@@ -778,7 +794,19 @@ def main():
                         cpTarget: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').getAttribute('target') : '',
                         cpRel: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').getAttribute('rel') : '',
                         cpCta: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').textContent.trim() : '',
-                        cpRect: document.querySelector('.promo-coupang') ? (() => { const r = document.querySelector('.promo-coupang').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null
+                        cpRect: document.querySelector('.promo-coupang') ? (() => { const r = document.querySelector('.promo-coupang').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        cmHidden: document.getElementById('coupang-mid-slot').hidden,
+                        cmState: document.getElementById('coupang-mid-slot').getAttribute('data-slot-state'),
+                        cmBadge: document.querySelector('.promo-coupang-mid .promo-badge') ? document.querySelector('.promo-coupang-mid .promo-badge').textContent : '',
+                        cmTitle: document.querySelector('.promo-coupang-mid .promo-title') ? document.querySelector('.promo-coupang-mid .promo-title').textContent : '',
+                        cmDesc: document.querySelector('.promo-coupang-mid .promo-desc') ? document.querySelector('.promo-coupang-mid .promo-desc').textContent : '',
+                        cmDisclosure: document.getElementById('coupang-mid-disclosure') ? document.getElementById('coupang-mid-disclosure').textContent : '',
+                        cmHref: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').getAttribute('href') : '',
+                        cmTarget: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').getAttribute('target') : '',
+                        cmRel: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').getAttribute('rel') : '',
+                        cmCta: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').textContent.trim() : '',
+                        resultCardRect: (() => { const r = document.getElementById('result-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
+                        cmRect: document.querySelector('.promo-coupang-mid') ? (() => { const r = document.querySelector('.promo-coupang-mid').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null
                     };
                 }"""
             )
@@ -840,6 +868,23 @@ def main():
                   and "noopener" in seo["cpRel"] and "sponsored" in seo["cpRel"]
                   and seo["cpDisclosure"] == OFFICIAL_COUPANG_DISCLOSURE,
                   f"{seo['cpTitle']} · {seo['cpHref']} · {seo['cpRel']}")
+            check("slots.default_coupang_mid_active",
+                  "기본 상태에서 coupangMidBanner 활성(결과 카드 바로 아래): 지정 배지·제목·설명·CTA·단축링크(_blank/noopener sponsored)·공식 대가성 문구",
+                  seo["cmHidden"] is False and seo["cmState"] == "active"
+                  and seo["cmBadge"] == "쿠팡 파트너스"
+                  and seo["cmTitle"] == MID_COUPANG_TITLE and seo["cmDesc"] == MID_COUPANG_DESC
+                  and seo["cmCta"] == "쿠팡에서 보기"
+                  and seo["cmHref"] == MID_COUPANG_URL and seo["cmTarget"] == "_blank"
+                  and "noopener" in seo["cmRel"] and "sponsored" in seo["cmRel"]
+                  and seo["cmDisclosure"] == OFFICIAL_COUPANG_DISCLOSURE,
+                  f"{seo['cmTitle']} · {seo['cmHref']} · {seo['cmRel']}")
+            check("slots.default_coupang_mid_position",
+                  "중간 쿠팡 카드는 결과 카드 바로 아래(result-card bottom ≤ mid top ≤ +40px)",
+                  seo["resultCardRect"] and seo["cmRect"]
+                  and seo["cmRect"]["top"] >= seo["resultCardRect"]["bottom"] - 1
+                  and seo["cmRect"]["top"] - seo["resultCardRect"]["bottom"] <= 40
+                  and seo["cmRect"]["w"] == seo["resultCardRect"]["w"],
+                  f"result bottom={seo['resultCardRect']['bottom'] if seo['resultCardRect'] else None} / mid={seo['cmRect']}")
             check("slots.default_stack",
                   "기본 상태 두 배너 위아래 스택(겹침 없음): AI 진단기 위 · 쿠팡 배너 아래, 같은 폭",
                   seo["aiRect"] and seo["cpRect"]
@@ -1270,6 +1315,8 @@ def main():
                         cpDisclosure: document.querySelector('#coupang-disclosure').textContent,
                         aiRect: {x: Math.round(ar.x), top: Math.round(ar.top), bottom: Math.round(ar.bottom), w: Math.round(ar.width), h: Math.round(ar.height)},
                         cpRect: {x: Math.round(cr.x), top: Math.round(cr.top), bottom: Math.round(cr.bottom), w: Math.round(cr.width), h: Math.round(cr.height)},
+                        midHidden: document.querySelector('#coupang-mid-slot').hidden,
+                        midState: document.querySelector('#coupang-mid-slot').getAttribute('data-slot-state'),
                         canonical: document.querySelector('link[rel="canonical"]').getAttribute('href'),
                         ogUrl: document.querySelector('meta[property="og:url"]').getAttribute('content'),
                         ogImage: document.querySelector('meta[property="og:image"]').getAttribute('content'),
@@ -1290,6 +1337,9 @@ def main():
                   and "noopener" in cfg["cpRel"] and "sponsored" in cfg["cpRel"]
                   and cfg["cpDisclosure"] == OFFICIAL_COUPANG_DISCLOSURE and cfg["cpText"] == "쿠팡에서 보기",
                   cfg["cpDisclosure"][:40] + "…")
+            check("slots.custom_config_mid_off", "coupangMidBanner 미설정 시 중간 슬롯은 숨겨짐(slot-state=off)",
+                  cfg["midHidden"] is True and cfg["midState"] == "off",
+                  f"hidden={cfg['midHidden']} state={cfg['midState']}")
             check("slots.stack_order", "두 배너가 위아래로 쌓이고 겹침 없음(진단기 배너 위 · 쿠팡 배너 아래, 같은 너비·분리 간격)",
                   cfg["aiRect"]["bottom"] <= cfg["cpRect"]["top"] and cfg["aiRect"]["x"] == cfg["cpRect"]["x"]
                   and cfg["aiRect"]["w"] == cfg["cpRect"]["w"] and cfg["aiRect"]["h"] > 80 and cfg["cpRect"]["h"] > 80,
@@ -1393,6 +1443,18 @@ def main():
                   mob_banner and mob_banner["w"] <= 390 and mob_banner["h"] > 100
                   and mob_banner["href"] == "https://koreansumilim.github.io/ai-income-finder/",
                   mob_banner)
+            mob_mid = pm.evaluate(
+                """() => {
+                    const a = document.querySelector('.promo-coupang-mid');
+                    if (!a) return null;
+                    const r = a.getBoundingClientRect();
+                    return {w: Math.round(r.width), h: Math.round(r.height), href: document.getElementById('coupang-mid-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth};
+                }"""
+            )
+            check("slots.mobile_coupang_mid", "모바일 390px: 중간 쿠팡 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
+                  mob_mid and mob_mid["w"] <= 390 and mob_mid["h"] > 80
+                  and mob_mid["href"] == MID_COUPANG_URL and mob_mid["overflow"] <= 390,
+                  mob_mid)
             ctx_m.close()
 
             # ================================================================

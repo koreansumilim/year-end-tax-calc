@@ -13,12 +13,13 @@
       - 링크는 새 창(target="_blank", rel="noopener")으로 열립니다.
       - 2026-12-20 첫 배포부터 라이브 활성 (대표님 요청).
 
-   3) 쿠팡 파트너스 배너 슬롯 — coupangBanner
+   3) 쿠팡 파트너스 배너 슬롯 — coupangMidBanner(중간) · coupangBanner(하단)
       - 2026-12-20 쿠팡 파트너스 단축 링크 연결로 라이브 활성 (대표님·1팀 전달).
-      - enabled: true + url 입력 시 페이지 하단에 배너가 표시되고,
-        disclosure(공식 대가성 문구)가 함께 노출됩니다.
+      - coupangMidBanner — 결과 카드 바로 아래에 노출되는 은은한 추천 카드.
+      - coupangBanner — 페이지 하단에 노출되는 배너.
+      - enabled: true + url 입력 시 노출되고, disclosure(공식 대가성 문구)가 함께 표시됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
-      - 두 배너는 같은 컨테이너 안에 위아래로 쌓여 표시됩니다(겹침 없음).
+      - 하단 두 배너(AI 진단기 · 쿠팡)는 같은 컨테이너 안에 위아래로 쌓여 표시됩니다(겹침 없음).
 
    4) 문의·수정
       - 계산 기준(세율·공제율·한도·기준일)은 app.js 상단 POLICY 객체에 모여 있습니다.
@@ -46,8 +47,8 @@ window.TAX_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 배너 슬롯 (2026-12-20 라이브 활성 · 공식 대가성 문구 포함) */
-  coupangBanner: {
+  /* 쿠팡 파트너스 중간 추천 카드 (결과 카드 바로 아래 · 2026-12-20 라이브 활성) */
+  coupangMidBanner: {
     enabled: true,
     badge: '쿠팡 파트너스',
     title: '2027년 새해 절세·지출 관리, 1년 가계부부터 시작하기',
@@ -55,6 +56,18 @@ window.TAX_CALC_CONFIG = {
     imageUrl: '',
     ctaLabel: '쿠팡에서 보기',
     url: 'https://link.coupang.com/a/jCZvX2IVjM',
+    disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
+  },
+
+  /* 쿠팡 파트너스 하단 배너 슬롯 (페이지 하단 · 2026-12-20 라이브 활성 · 공식 대가성 문구 포함) */
+  coupangBanner: {
+    enabled: true,
+    badge: '쿠팡 파트너스',
+    title: '2026년 귀속 연말정산, 실무 기준으로 꼼꼼히 확인하기',
+    description: '2026년 귀속 핵심 연말정산실무 (삼일인포마인) — 개정 세법과 실무 사례를 담은 연말정산 참고서',
+    imageUrl: '',
+    ctaLabel: '쿠팡에서 보기',
+    url: 'https://link.coupang.com/a/jCZx1RdDwa',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   }
 };
