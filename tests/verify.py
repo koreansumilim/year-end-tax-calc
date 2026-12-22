@@ -49,6 +49,11 @@ MID_COUPANG_KICKER = "💡 연말정산 준비하며 같이 보기"
 MID_COUPANG_TITLE = "2027년 가계부, 한 권으로 지출 정리부터 시작해 보세요"
 MID_COUPANG_DESC = "인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 카드 사용액·의료비처럼 연말정산에 쓰는 항목을 한눈에 모아 보기 좋아요."
 MID_COUPANG_CTA = "가계부 살펴보기"
+# 함께 보면 좋은 실전 가이드 (2팀 임출판 크몽 전자책 · 결과 영역 아래)
+EBOOK_GUIDE_URL = "https://kmong.com/gig/918787"
+EBOOK_GUIDE_TITLE = "5060도 따라하는 2026 연말정산 환급 가이드"
+EBOOK_GUIDE_PRICE = "10,000원"
+EBOOK_GUIDE_CTA = "가이드 살펴보기"
 REQUIRED_DISCLAIMER = "본 계산기는 참고용 모의계산이며 실제 환급액은 국세청 홈택스(연말정산 간소화) 및 개인별 공제 요건에 따라 달라질 수 있습니다."
 
 # Chromium이 요구하는 시스템 라이브러리(작업 환경에 번들된 경로). 없으면 무시.
@@ -713,6 +718,18 @@ def main():
               "config.js siteUrl이 배포 주소(koreansumilim.github.io/year-end-tax-calc/)로 설정",
               re.search(r"siteUrl:\s*'https://koreansumilim\.github\.io/year-end-tax-calc/'", config_js) is not None,
               "siteUrl OK")
+        eg_m = re.search(r"ebookGuide:\s*\{([\s\S]*?)\n\s*\}", config_js)
+        eg_block = eg_m.group(1) if eg_m else ""
+        check("config.ebook_guide_active",
+              "config.js ebookGuide 라이브 활성(enabled:true) + 2팀 전자책 제목·가격·링크·CTA·noopener(비스폰서)",
+              bool(eg_block) and "enabled: true" in eg_block
+              and ("title: '" + EBOOK_GUIDE_TITLE + "'") in eg_block
+              and ("price: '" + EBOOK_GUIDE_PRICE + "'") in eg_block
+              and ("url: '" + EBOOK_GUIDE_URL + "'") in eg_block
+              and ("ctaLabel: '" + EBOOK_GUIDE_CTA + "'") in eg_block
+              and "rel: 'noopener'" in eg_block and "sponsored" not in eg_block
+              and "disclosure:" not in eg_block,
+              "ebookGuide → " + EBOOK_GUIDE_URL)
         with urllib.request.urlopen(base_url + "robots.txt", timeout=5) as r:
             robots_txt = r.read().decode("utf-8", "ignore")
         check("static.robots", "robots.txt 존재 · 크롤링 허용 + Sitemap 주소",
@@ -812,6 +829,23 @@ def main():
                         cmCta: document.getElementById('coupang-mid-cta') ? document.getElementById('coupang-mid-cta').textContent.trim() : '',
                         cmPartner: document.getElementById('coupang-mid-card') ? document.getElementById('coupang-mid-card').textContent.includes('쿠팡 파트너스') : false,
                         cmBadgeCount: document.querySelectorAll('#coupang-mid-card .promo-badge').length,
+                        egHidden: document.getElementById('ebook-guide-slot').hidden,
+                        egState: document.getElementById('ebook-guide-slot').getAttribute('data-slot-state'),
+                        egTag: document.querySelector('#ebook-guide-card') ? document.querySelector('#ebook-guide-card').tagName : '',
+                        egKicker: document.querySelector('#ebook-guide-card .book-guide-kicker') ? document.querySelector('#ebook-guide-card .book-guide-kicker').textContent : '',
+                        egTitle: document.querySelector('#ebook-guide-title') ? document.querySelector('#ebook-guide-title').textContent : '',
+                        egDesc: document.querySelector('#ebook-guide-card .book-guide-desc') ? document.querySelector('#ebook-guide-card .book-guide-desc').textContent : '',
+                        egPoints: Array.from(document.querySelectorAll('#ebook-guide-card .book-guide-points li')).map(x => x.textContent),
+                        egPrice: document.querySelector('#ebook-guide-card .book-guide-price') ? document.querySelector('#ebook-guide-card .book-guide-price').textContent : '',
+                        egNote: document.querySelector('#ebook-guide-card .book-guide-note') ? document.querySelector('#ebook-guide-card .book-guide-note').textContent : '',
+                        egCta: document.getElementById('ebook-guide-cta') ? document.getElementById('ebook-guide-cta').textContent.trim() : '',
+                        egHref: document.getElementById('ebook-guide-cta') ? document.getElementById('ebook-guide-cta').getAttribute('href') : '',
+                        egTarget: document.getElementById('ebook-guide-cta') ? document.getElementById('ebook-guide-cta').getAttribute('target') : '',
+                        egRel: document.getElementById('ebook-guide-cta') ? document.getElementById('ebook-guide-cta').getAttribute('rel') : '',
+                        egText: document.getElementById('ebook-guide-card') ? document.getElementById('ebook-guide-card').textContent : '',
+                        egRect: document.querySelector('#ebook-guide-card') ? (() => { const r = document.querySelector('#ebook-guide-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })() : null,
+                        calcGridRect: (() => { const r = document.querySelector('.calc-grid').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
+                        tipsRect: (() => { const r = document.querySelector('#tips').getBoundingClientRect(); return {top: Math.round(r.top + window.scrollY)}; })(),
                         cmFootFont: document.querySelector('.tip-pick-foot') ? getComputedStyle(document.querySelector('.tip-pick-foot')).fontSize : '',
                         formCardRect: (() => { const r = document.querySelector('.form-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
                         resultCardRect: (() => { const r = document.getElementById('result-card').getBoundingClientRect(); return {x: Math.round(r.x), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
@@ -905,6 +939,26 @@ def main():
                   and seo["aiRect"]["w"] == seo["cpRect"]["w"]
                   and seo["cpRect"]["h"] > 80,
                   f"ai={seo['aiRect']} cp={seo['cpRect']}")
+            check("slots.ebook_guide_active",
+                  "기본 상태에서 ebookGuide(2팀 전자책) 활성: 카드형<article> · 지정 kicker·제목·가격·구성칩·CTA · 새 창 noopener(비스폰서) · 쿠팡 파트너스 문구 없음",
+                  seo["egHidden"] is False and seo["egState"] == "active" and seo["egTag"] == "ARTICLE"
+                  and seo["egKicker"] == "함께 보면 좋은 실전 가이드"
+                  and seo["egTitle"] == EBOOK_GUIDE_TITLE and len(seo["egDesc"]) > 40
+                  and seo["egPoints"] == ["실제 홈택스 화면 순서", "숨은 공제 7가지", "인쇄용 체크리스트"]
+                  and seo["egPrice"] == EBOOK_GUIDE_PRICE and "크몽 전자책" in seo["egNote"]
+                  and seo["egCta"] == EBOOK_GUIDE_CTA and seo["egHref"] == EBOOK_GUIDE_URL
+                  and seo["egTarget"] == "_blank" and seo["egRel"] == "noopener"
+                  and "쿠팡 파트너스" not in seo["egText"],
+                  f"{seo['egTitle']} · {seo['egHref']} · {seo['egRel']}")
+            check("slots.ebook_guide_position",
+                  "전자책 가이드 카드는 계산기 그리드(결과 영역) 바로 아래·절세 체크리스트(#tips) 위 · 광고 슬롯과 분리",
+                  seo["egRect"] and seo["calcGridRect"]
+                  and seo["egRect"]["top"] >= seo["calcGridRect"]["bottom"] - 1
+                  and seo["egRect"]["top"] - seo["calcGridRect"]["bottom"] <= 60
+                  and seo["egRect"]["bottom"] <= seo["tipsRect"]["top"]
+                  and seo["egRect"]["x"] == seo["calcGridRect"]["x"] and seo["egRect"]["w"] == seo["calcGridRect"]["w"]
+                  and seo["egRect"]["h"] > 120,
+                  f"grid bottom={seo['calcGridRect']['bottom']} / ebook top={seo['egRect']['top']} / tips top={seo['tipsRect']['top']}")
 
             # ---- 초기 화면/폼 기본값 ----
             init = page.evaluate(
@@ -1329,6 +1383,8 @@ def main():
                         cpRect: {x: Math.round(cr.x), top: Math.round(cr.top), bottom: Math.round(cr.bottom), w: Math.round(cr.width), h: Math.round(cr.height)},
                         midHidden: document.querySelector('#coupang-mid-slot').hidden,
                         midState: document.querySelector('#coupang-mid-slot').getAttribute('data-slot-state'),
+                        egHidden: document.getElementById('ebook-guide-slot').hidden,
+                        egState: document.getElementById('ebook-guide-slot').getAttribute('data-slot-state'),
                         canonical: document.querySelector('link[rel="canonical"]').getAttribute('href'),
                         ogUrl: document.querySelector('meta[property="og:url"]').getAttribute('content'),
                         ogImage: document.querySelector('meta[property="og:image"]').getAttribute('content'),
@@ -1352,6 +1408,9 @@ def main():
             check("slots.custom_config_mid_off", "coupangMidBanner 미설정 시 중간 슬롯은 숨겨짐(slot-state=off)",
                   cfg["midHidden"] is True and cfg["midState"] == "off",
                   f"hidden={cfg['midHidden']} state={cfg['midState']}")
+            check("slots.custom_config_ebook_off", "ebookGuide 미설정 시 전자책 가이드 슬롯은 숨겨짐(slot-state=off)",
+                  cfg["egHidden"] is True and cfg["egState"] == "off",
+                  f"hidden={cfg['egHidden']} state={cfg['egState']}")
             check("slots.stack_order", "두 배너가 위아래로 쌓이고 겹침 없음(진단기 배너 위 · 쿠팡 배너 아래, 같은 너비·분리 간격)",
                   cfg["aiRect"]["bottom"] <= cfg["cpRect"]["top"] and cfg["aiRect"]["x"] == cfg["cpRect"]["x"]
                   and cfg["aiRect"]["w"] == cfg["cpRect"]["w"] and cfg["aiRect"]["h"] > 80 and cfg["cpRect"]["h"] > 80,
@@ -1467,6 +1526,18 @@ def main():
                   mob_mid and mob_mid["w"] <= 390 and mob_mid["h"] > 80
                   and mob_mid["href"] == MID_COUPANG_URL and mob_mid["overflow"] <= 390,
                   mob_mid)
+            mob_ebook = pm.evaluate(
+                """() => {
+                    const a = document.querySelector('#ebook-guide-card');
+                    if (!a) return null;
+                    const r = a.getBoundingClientRect();
+                    return {w: Math.round(r.width), h: Math.round(r.height), href: document.getElementById('ebook-guide-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth};
+                }"""
+            )
+            check("slots.mobile_ebook_guide", "모바일 390px: 전자책 가이드 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
+                  mob_ebook and mob_ebook["w"] <= 390 and mob_ebook["h"] > 200
+                  and mob_ebook["href"] == EBOOK_GUIDE_URL and mob_ebook["overflow"] <= 390,
+                  mob_ebook)
             ctx_m.close()
 
             # ================================================================
