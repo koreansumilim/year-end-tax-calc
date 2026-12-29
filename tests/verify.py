@@ -40,11 +40,11 @@ TODAY = "2026-12-20"
 DEPLOY_URL = "https://koreansumilim.github.io/year-end-tax-calc/"
 OFFICIAL_COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 # 하단 쿠팡 배너 (2026년 귀속 핵심 연말정산실무)
-COUPANG_URL = "https://link.coupang.com/a/jCZx1RdDwa"
+COUPANG_URL = "https://link.coupang.com/a/jCZx1RdDwa?subid=webtool"
 COUPANG_TITLE = "2026년 귀속 연말정산, 실무 기준으로 꼼꼼히 확인하기"
 COUPANG_DESC = "2026년 귀속 핵심 연말정산실무 (삼일인포마인) — 개정 세법과 실무 사례를 담은 연말정산 참고서"
 # 중간 쿠팡 추천 카드 (인디고 2027 가계부 · 입력 폼 바로 아래 네이티브 팁 카드)
-MID_COUPANG_URL = "https://link.coupang.com/a/jCZvX2IVjM"
+MID_COUPANG_URL = "https://link.coupang.com/a/jCZvX2IVjM?subid=webtool"
 MID_COUPANG_KICKER = "💡 연말정산 준비하며 같이 보기"
 MID_COUPANG_TITLE = "2027년 가계부, 한 권으로 지출 정리부터 시작해 보세요"
 MID_COUPANG_DESC = "인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 카드 사용액·의료비처럼 연말정산에 쓰는 항목을 한눈에 모아 보기 좋아요."

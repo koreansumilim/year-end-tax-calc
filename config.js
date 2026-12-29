@@ -77,7 +77,7 @@ window.TAX_CALC_CONFIG = {
     title: '2027년 가계부, 한 권으로 지출 정리부터 시작해 보세요',
     description: '인디고 2027 기본 날짜형 1년 가계부 (아이보리) — 카드 사용액·의료비처럼 연말정산에 쓰는 항목을 한눈에 모아 보기 좋아요.',
     ctaLabel: '가계부 살펴보기',
-    url: 'https://link.coupang.com/a/jCZvX2IVjM',
+    url: 'https://link.coupang.com/a/jCZvX2IVjM?subid=webtool',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
 
@@ -89,7 +89,7 @@ window.TAX_CALC_CONFIG = {
     description: '2026년 귀속 핵심 연말정산실무 (삼일인포마인) — 개정 세법과 실무 사례를 담은 연말정산 참고서',
     imageUrl: '',
     ctaLabel: '쿠팡에서 보기',
-    url: 'https://link.coupang.com/a/jCZx1RdDwa',
+    url: 'https://link.coupang.com/a/jCZx1RdDwa?subid=webtool',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   }
 };
